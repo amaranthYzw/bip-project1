@@ -2,7 +2,7 @@
 
 **公共开发起点：Baseline v0（传统图像处理，不使用深度学习）**
 
-本仓库用于五人小组并行研究。v0 重构自选题阶段的原始方案，37 张逐图 Dice、AJI、核数误差与历史代码完全一致。v1 等预实验改进不包含在 v0 内。
+本仓库是统一代码下载入口；组员无需使用 Git，也无需提交分支或 Pull Request。五人在本地独立开发，最后由组长统一集成。v0 重构自选题阶段的原始方案，37 张逐图 Dice、AJI、核数误差与历史代码完全一致。v1 等预实验改进不包含在 v0 内。
 
 ## 1. Baseline 结果
 
@@ -25,9 +25,9 @@
 
 建议使用 Python 3.12。依赖版本来自实际运行环境，Windows/Linux 的全新环境尚未测试。
 
+打开 [仓库首页](https://github.com/amaranthYzw/bip-project1)，点击 Code → Download ZIP，解压后在终端进入解压目录。也可由组长直接发 ZIP，无需 GitHub 账号。
+
 ```bash
-git clone https://github.com/amaranthYzw/bip-project1.git
-cd bip-project1
 python -m venv .venv
 # macOS / Linux
 source .venv/bin/activate
@@ -38,7 +38,7 @@ python -m unittest discover -s tests
 
 ### 准备数据
 
-将老师发放的 project1 中两个目录放入 data（或通过 --data-dir 指定原始 project1 目录）。原始数据、标注和预测图像均不上传 GitHub。
+将老师发放的 project1 中两个目录放入 data（或通过 --data-dir 指定原始 project1 目录）。现有仓库不含原始数据、标注或预测图像；组员可使用课程原包，或组长在课程小组内分享的完整工程包。原始 MoNuSeg 数据的许可见 [官方数据页](https://monuseg.grand-challenge.org/Data/)（CC BY-NC-SA 4.0）；课程发放版本是否有额外限制应另行确认。
 
 ```text
 data/
@@ -84,11 +84,12 @@ python run_experiment.py --data-dir "../project_2027/project1" --split all
 
 ## 4. 协作方式
 
-- 从 v0 标签创建个人分支（例如 git switch -c part-c baseline-v0），不要修改公共 v0 配置。
+- 下载并保留一份原始 v0 ZIP 作为备份，再复制一份到本地工作目录（例如 part-c），不要修改公共 v0 配置。无需学习 Git。
 - 复制 configs/baseline_v0.yaml 为个人实验配置，例如 configs/c_001.yaml。现阶段 .yaml 文件使用 JSON 语法（YAML 1.2 的子集），以免额外引入解析依赖。
 - 只修改本人负责的模块及实验配置，其他模块、数据划分和指标保持固定。公共改动需要全组确认。
 - 以 configs/splits.json 为准，按 TCGA 病例标识分组、随机种子42划分 dev 28 / val 9。开发集选参数；验证集冻结后使用。
-- 实验记录至少包含：相对 v0 的改动、数据划分、三项公共指标、模块专属指标、代表性成功与失败案例、复现命令和 commit。
+- 实验记录至少包含：相对 v0 的改动、数据划分、三项公共指标、模块专属指标、代表性成功与失败案例、复现命令及本地实验编号。
+- 完成后将本人修改的模块、辅助代码、实验配置、模型（如有）、指标 CSV 和复现说明打成 ZIP（如 Part_C_姓名_v1.zip），通过飞书交给组长；不必提交整份数据或上传 GitHub。
 - 详细分工、产出要求和个人结论在[飞书协作文档](https://my.feishu.cn/wiki/Boz6wytP0iNxPtkvwPDcQ8O3nyh)维护。
 - 集成时在 dev 比较组合，冻结后验证。不得把真值或外部数据传入正式预测程序。
 
