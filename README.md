@@ -71,15 +71,3 @@ python run_experiment.py --preview
 - **实验：** 在[飞书文档](https://my.feishu.cn/wiki/Boz6wytP0iNxPtkvwPDcQ8O3nyh)自己的 Part 下，用图、表和文字展示不同方法的实验对比、失败案例分析及逐步迭代逻辑。原始实验结果文件留在本地，无需统一提交。
 
 五人的具体任务和接口见飞书文档。
-
-<details>
-<summary>技术说明（遇到问题时查看）</summary>
-
-- configs/baseline_v0.yaml 为默认参数（采用 JSON 语法）。run_experiment.py 支持 --config、--data-dir、--output-dir。
-- outputs/ 保存本地结果；--preview 生成原图、真值、预测三联图。再次运行默认命令会覆盖同名结果，需保留时使用不同输出目录。
-- 依赖在 macOS / Python 3.12 环境验证过，Windows/Linux 新环境尚未验证。
-- Python AJI 遵循老师的原始 AJI 定义；XML 光栅化可能与 MATLAB 有细微差异，最终以助教评估为准。
-- v0 保留无种子连通域、固定种子间距等原算法缺陷；37 张均已正常运行。形态特征质心采用1起始坐标，最终提交前需核对课程口径。
-- 可运行 python -m unittest discover -s tests 检查基础接口。
-
-</details>
