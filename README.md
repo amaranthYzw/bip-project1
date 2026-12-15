@@ -26,7 +26,7 @@
 建议使用 Python 3.12。依赖版本来自实际运行环境，Windows/Linux 的全新环境尚未测试。
 
 ```bash
-git clone https://github.com/Auzers/bip-project1.git
+git clone https://github.com/amaranthYzw/bip-project1.git
 cd bip-project1
 python -m venv .venv
 # macOS / Linux
