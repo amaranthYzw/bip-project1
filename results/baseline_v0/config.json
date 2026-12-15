@@ -1,0 +1,16 @@
+{
+  "preprocessing": {},
+  "foreground": {
+    "sigma": 1,
+    "opening_radius": 1,
+    "min_component_area": 30
+  },
+  "seed_detection": {
+    "min_distance": 8,
+    "exclude_border": true
+  },
+  "instance_separation": {
+    "compactness": 0
+  },
+  "postprocessing": {}
+}
