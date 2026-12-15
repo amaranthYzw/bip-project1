@@ -1,10 +1,19 @@
 # Project 1：细胞核实例分割
 
-本仓库提供五人共用的 **Baseline v0**。直接下载 ZIP，在本地修改自己的算法即可，不需要 Git。
+本仓库提供五人共用的 **Baseline v0**。获取代码后，在本地修改自己的算法即可；不要求使用 Git 进行协作。
 
 ## 1. 下载并准备数据
 
-在仓库页面点击 **Code → Download ZIP**，解压后将老师发放的图像和 XML 标注放入 data 目录：
+在终端运行：
+
+```bash
+git clone https://github.com/amaranthYzw/bip-project1.git
+cd bip-project1
+```
+
+如果没有安装 Git，也可以在仓库页面点击 **Code → Download ZIP**，解压后进入工程目录。私有仓库需要访问权限，也可直接领取组长分享的 ZIP。
+
+将老师发放的图像和 XML 标注放入 data 目录：
 
 ```text
 bip-project1/
@@ -60,14 +69,6 @@ python run_experiment.py --preview
 - **实验：** 在[飞书文档](https://my.feishu.cn/wiki/Boz6wytP0iNxPtkvwPDcQ8O3nyh)自己的 Part 下，用自己喜欢的图、表和文字展示方法及结果。原始实验结果文件留在本地，无需统一提交。
 
 五人的具体任务和接口见飞书文档。
-
-## 5. 最终提交（组长使用）
-
-```bash
-python run_submission.py "tissue test" "组长拼音+output"
-```
-
-自动生成实例标签 TIFF 和逐核特征 CSV。该入口不需要 XML。
 
 <details>
 <summary>技术说明（遇到问题时查看）</summary>
