@@ -11,7 +11,7 @@ git clone https://github.com/amaranthYzw/bip-project1.git
 cd bip-project1
 ```
 
-如果没有安装 Git，也可以在仓库页面点击 **Code → Download ZIP**，解压后进入工程目录。私有仓库需要访问权限，也可直接领取组长分享的 ZIP。
+仓库已公开，无需 GitHub 账号或申请访问权限。如果没有安装 Git，也可以在仓库页面点击 **Code → Download ZIP**，解压后进入工程目录。
 
 将老师发放的图像和 XML 标注放入 data 目录：
 
