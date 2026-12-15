@@ -61,7 +61,9 @@ python run_experiment.py --preview
 
 保留一份原始 v0，复制一份用于开发。只修改本人负责的模块，保持函数签名和输入输出兼容，其他模块与公共评价代码不变。
 
-每次修改后直接运行 `python run_experiment.py`，比较全量37张的 Dice、AJI 和核数误差。需要额外的参数、辅助函数或依赖，可以在自己的模块内增加。若使用有监督机器学习，需额外避免训练和评价数据重叠；正式预测不可读取 XML 或外部数据。
+公共配置文件为 configs/baseline_v0.yaml。每个人只能修改或新增自己模块的配置项：A → preprocessing，B → foreground，C → seed_detection，D → instance_separation，E → postprocessing。其他配置项保持 v0。交付时提供自己模块最终使用的配置子字典即可，不需要提交整个公共配置文件。
+
+每次修改后直接运行 `python run_experiment.py`，比较全量37张的 Dice、AJI 和核数误差。需要额外参数时，在自己的配置项中增加；辅助函数和依赖按需增加。若使用有监督机器学习，需额外避免训练和评价数据重叠；正式预测不可读取 XML 或外部数据。
 
 ## 4. 交付
 
