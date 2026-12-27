@@ -84,4 +84,4 @@ No original training images, XML annotations, hidden-test files, or precomputed 
 
 ## 7. Runtime
 
-On the development Mac with Python 3.12, the 37-image course set completed in approximately 22 seconds (about 0.60 seconds per image). Runtime on the course staff's machine will vary with CPU, image size, and storage.
+On the development Mac with Python 3.12, one representative image completed in approximately 0.54 seconds. The full 37-image course set completed in approximately 20.36 seconds (about 0.55 seconds per image). Runtime on the course staff's machine will vary with CPU, image size, and storage.
