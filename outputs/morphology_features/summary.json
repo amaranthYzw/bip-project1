@@ -1,0 +1,48 @@
+{
+  "Area": {
+    "matched_n": 15983,
+    "mean_absolute_error": 79.679534505412,
+    "median_absolute_error": 50.0
+  },
+  "Perimeter": {
+    "matched_n": 15983,
+    "mean_absolute_error": 12.023597082913971,
+    "median_absolute_error": 7.0710678118654755
+  },
+  "Circularity": {
+    "matched_n": 15983,
+    "mean_absolute_error": 0.12181009419406799,
+    "median_absolute_error": 0.07207831944076681
+  },
+  "Eccentricity": {
+    "matched_n": 15983,
+    "mean_absolute_error": 0.09981532565804703,
+    "median_absolute_error": 0.06931050525527915
+  },
+  "Solidity": {
+    "matched_n": 15983,
+    "mean_absolute_error": 0.04452430662248569,
+    "median_absolute_error": 0.026827732484920763
+  },
+  "AspectRatio": {
+    "matched_n": 15983,
+    "mean_absolute_error": 0.2059625098723047,
+    "median_absolute_error": 0.13275015476463414
+  },
+  "images": 37,
+  "gt_instances": 24133,
+  "pred_instances": 25144,
+  "matched_iou_gt50": 15983,
+  "feature_fields": [
+    "ID",
+    "CentroidX",
+    "CentroidY",
+    "Area",
+    "Perimeter",
+    "Circularity",
+    "Eccentricity",
+    "Solidity",
+    "AspectRatio"
+  ],
+  "note": "XML is used only for validation and feature-error analysis; prediction labels are precomputed from the locked final configuration."
+}

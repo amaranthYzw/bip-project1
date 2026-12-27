@@ -1,0 +1,13 @@
+{
+  "images": 37,
+  "D_total_two_seed_components": 3152,
+  "D_total_accepted_path_cuts": 1116,
+  "D_total_path_changed_pixels": 22097,
+  "E_branch_counts": {
+    "adaptive_small_instance_filter": 28,
+    "dense_reseed_and_merge": 9
+  },
+  "E_total_instances_before": 26621,
+  "E_total_instances_after": 25144,
+  "E_total_foreground_pixels_removed": 245239
+}

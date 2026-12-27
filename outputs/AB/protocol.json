@@ -1,0 +1,56 @@
+{
+  "dataset": "37 course images only",
+  "ground_truth": "union of XML Region polygons using the same rasterization as joint_workspace/src/evaluation.py",
+  "prediction": "uses image and configuration only; XML is read only after prediction for scoring",
+  "global_thresholds": [
+    "Otsu",
+    "Yen",
+    "Li"
+  ],
+  "shared_cleanup": "Gaussian sigma, percentile clipping, opening, hole filling and scale-adaptive minimum component area",
+  "local_candidates": [
+    "A_Otsu",
+    "A_Yen",
+    "A_Li",
+    "B_fixed_window50",
+    "B_CBM_no_rescue",
+    "B_CBM_weight_0.4",
+    "B_CBM_weight_0.6",
+    "B_CBM_weight_0.8",
+    "B_CBM_offset_0.2",
+    "B_CBM_offset_0.3",
+    "B_CBM_offset_0.4"
+  ],
+  "final_B": {
+    "sigma": 1,
+    "opening_radius": 1,
+    "clip_percentile": 99,
+    "cbm": {
+      "block_size": 50,
+      "bins": 64,
+      "hist_sigma": 1.5,
+      "peak_distance": 6,
+      "peak_height": 0.15,
+      "peak_prominence": 0.06,
+      "min_class_fraction": 0.1
+    },
+    "local_weight": 0.6,
+    "std_offset": 0.3,
+    "distance_percentile": 90,
+    "area_factor": 2.5,
+    "min_component_area": 40,
+    "area_cap": 200,
+    "rescue": {
+      "min_area": 30,
+      "tile_size": 200,
+      "min_references": 3,
+      "dog_sigmas": [
+        2,
+        4,
+        8
+      ],
+      "dog_percentile": 30,
+      "min_solidity": 0.9
+    }
+  }
+}

@@ -1,73 +1,126 @@
-# Project 1：细胞核实例分割
+# BIP Project 1 — A–E 实验代码与结果
 
-本仓库提供五人共用的 **Baseline v0**。获取代码后，在本地修改自己的算法即可；不要求使用 Git 进行协作。
+本仓库整理 A、B、C、D、E 五个实验部分。目标是让每位组员都能从 PPT 表格追溯到算法实现、实验配置、汇总指标和 37 张图像的逐图结果。
 
-## 1. 下载并准备数据
+**PPT 表格 → TABLE_INDEX.md → Part README → 代码 / 配置 / 结果文件** 是主要阅读路径。
 
-在终端运行：
+## 1. 项目范围
 
-```bash
-git clone https://github.com/amaranthYzw/bip-project1.git
-cd bip-project1
-```
+- 数据：课程提供的 37 张 H&E 图像及其 XML 标注。
+- A：全局阈值前景分割（Otsu / Yen / Li）。
+- B：局部自适应前景分割（CBM、固定窗口、参数敏感性、DoG 小区域恢复）。
+- C：种子点检测（Fixed Peak、Smoothed Peak、H-maxima、Adaptive NMS、Multi-scale LoG 等）。
+- D：粘连实例分离（Watershed、K5、Space、Path 及组合方法）。
+- E：实例后处理（无后处理、静态策略、密度感知策略、面积策略）。
+- 最终整合结果：configs/FINAL_LOCKED.json 与 outputs/FINAL_LOCKED_RERUN/。
 
-仓库已公开，无需 GitHub 账号或申请访问权限。如果没有安装 Git，也可以在仓库页面点击 **Code → Download ZIP**，解压后进入工程目录。
+A 与 B 是两条并行的前景分割路线；最终整合 Pipeline 采用 B，然后依次经过 C、D、E。
 
-将老师发放的图像和 XML 标注放入 data 目录：
+## 2. 目录结构
 
-```text
-bip-project1/
-├── data/
-│   ├── Tissue Images/    # 37 张原图
-│   └── Annotations/      # 37 份 XML
-├── src/
-└── run_experiment.py
-```
+    .
+    ├── README.md
+    ├── TABLE_INDEX.md
+    ├── requirements.txt
+    ├── configs/                 # A–E 对照配置与最终锁定配置
+    ├── parts/                   # A–E 各自的入口说明
+    ├── src/                     # 共享预处理、A/B/C/D/E 算法、评价与 I/O
+    ├── part_d_bonus/            # D 的 Path / K5 / Space 等扩展实现
+    ├── scripts/                 # 实验入口、全流程对照、诊断与特征导出
+    └── outputs/
+        ├── AB/                  # A/B 前景分割直接评价
+        ├── B/ C/ D/ E/          # 固定其他模块后的全流程受控对照
+        ├── FINAL_LOCKED_RERUN/  # 最终配置逐图结果
+        ├── diagnostics/         # D/E 诊断
+        ├── morphology_features/ # 逐核形态学特征结果
+        ├── paired_bootstrap.csv
+        └── 实验结果汇总.md
 
-原始数据暂未随仓库上传，可直接使用课程发放的数据。
+原始图像、XML 和逐图标签 TIFF 不放在公开仓库中。逐图指标 CSV、实验配置、诊断 CSV/JSON 和形态特征结果均已保留。
 
-## 2. 安装和运行
+## 3. 每位组员从哪里开始
 
-建议使用 Python 3.12。在工程目录打开终端：
+| 部分 | 先读 | 核心代码 | 结果入口 |
+|---|---|---|---|
+| A | parts/A/README.md | scripts/evaluate_ab.py、src/preprocessing.py | outputs/AB/summary.csv |
+| B | parts/B/README.md | src/foreground.py、scripts/evaluate_ab.py | outputs/AB/summary.csv、outputs/B/ |
+| C | parts/C/README.md | src/seed_detection.py、scripts/evaluate_c.py | outputs/C/summary.csv、outputs/C/ |
+| D | parts/D/README.md | src/instance_separation.py、part_d_bonus/ | outputs/D/、outputs/diagnostics/ |
+| E | parts/E/README.md | src/postprocessing.py、scripts/export_morphology.py | outputs/E/、outputs/morphology_features/ |
 
-```bash
-python -m pip install -r requirements.txt
-python run_experiment.py
-```
+逐页、逐表、逐实验行的证据位置见 TABLE_INDEX.md。
 
-默认评价全部 37 张图像，终端显示最终指标。详细结果保存在 outputs/baseline_v0/。若需要原图、真值和预测的对比图，可运行：
+## 4. 环境配置
 
-```bash
-python run_experiment.py --preview
-```
+建议 Python 3.10–3.12。
 
-### Baseline v0 结果
+    python -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
 
-| 图像数 | Dice ↑ | AJI ↑ | 平均核数绝对误差 ↓ |
-|---:|---:|---:|---:|
-| 37 | 0.752926 | 0.438485 | 194.03 |
+将课程数据放在本地任意位置，目录结构应为：
 
-这是课程公开数据上的全量评估结果，不是隐藏测试成绩。[基线逐图结果](results/baseline_v0/per_image.csv)。
+    Tissue Images/
+      *.tif 或 *.tiff
+    Annotations/
+      与图像同名的 *.xml
 
-## 3. 修改自己的模块
+设置数据路径（不需要移动或上传数据）：
 
-| Part | 任务 | 文件 |
-|---|---|---|
-| A | 颜色表征 | src/preprocessing.py |
-| B | 前景分割 | src/foreground.py |
-| C | 种子检测 | src/seed_detection.py |
-| D | 实例分离 | src/instance_separation.py |
-| E | 后处理和形态分析 | src/postprocessing.py、src/morphology.py |
+    export BIP_IMAGE_DIR="/absolute/path/to/Tissue Images"
+    export BIP_ANNOTATION_DIR="/absolute/path/to/Annotations"
 
-保留一份原始 v0，复制一份用于开发。只修改本人负责的模块，保持函数签名和输入输出兼容，其他模块与公共评价代码不变。
+Windows PowerShell：
 
-公共配置文件为 configs/baseline_v0.yaml。每个人只能修改或新增自己模块的配置项：A → preprocessing，B → foreground，C → seed_detection，D → instance_separation，E → postprocessing。其他配置项保持 v0。交付时提供自己模块最终使用的配置子字典即可，不需要提交整个公共配置文件。
+    $env:BIP_IMAGE_DIR = "D:\path\to\Tissue Images"
+    $env:BIP_ANNOTATION_DIR = "D:\path\to\Annotations"
 
-每次修改后直接运行 `python run_experiment.py`，比较全量37张的 Dice、AJI 和核数误差。需要额外参数时，在自己的配置项中增加；辅助函数和依赖按需增加。若使用有监督机器学习，需额外避免训练和评价数据重叠；正式预测不可读取 XML 或外部数据。
+如果不设置环境变量，程序默认读取仓库下的 data/Tissue Images 和 data/Annotations。
 
-## 4. 研究记录
+所有评价入口都会检查图像数量是否为 37。XML 只在预测后用于评价、参考中心构造或特征误差分析，不参与算法推理。
 
-- **代码：** 在飞书对应 Part 中直接使用代码块记录改好的算法，注明文件路径及最终配置；其他必要文件可附在文档内。
-- **实验：** 在[飞书文档](https://my.feishu.cn/wiki/Boz6wytP0iNxPtkvwPDcQ8O3nyh)自己的 Part 下，用图、表和文字展示不同方法的实验对比、失败案例分析及逐步迭代逻辑。原始实验结果文件留在本地，无需统一提交。
+## 5. 复现实验
 
-五人的具体任务和接口见飞书文档。
+### A/B 前景分割直接对照
+
+    python scripts/evaluate_ab.py --output outputs/reproduced/AB
+
+输出 per_image.csv、summary.csv 和 protocol.json。
+
+### C 种子点独立评价
+
+    python scripts/evaluate_c.py --output outputs/reproduced/C
+
+输出逐图种子点匹配结果、汇总指标和评价协议。
+
+### B/C/D/E 全流程受控对照
+
+    python scripts/run_pipeline_matrix.py --groups B C D E --output-root outputs/reproduced
+
+每次实验固定其余模块，只替换目标模块配置。也可以只运行一个部分，例如 --groups D。
+
+### 单个配置的最终实例分割评价
+
+    python scripts/evaluate_pipeline.py --config configs/D_FINAL_Path.json --output outputs/reproduced/D_FINAL_Path
+
+### D/E 诊断与 E 形态特征导出
+
+    python scripts/diagnose_d_e.py
+    python scripts/diagnose_d_boundaries.py
+    python scripts/export_morphology.py
+
+以上脚本默认写入 outputs/ 下对应目录。若要保留当前仓库中的历史结果，请先备份，或在独立副本中运行。
+
+## 6. 结果口径与解释边界
+
+- 除 C 的种子点独立评价明确标注为 pooled/micro 统计外，报告中的全流程指标为 37 张图像逐图宏平均。
+- AJI 使用当前实现的 original AJI，不是 AJI+。
+- C 的参考中心由 XML 多边形计算几何质心，是 geometric pseudo-centre，不是人工标注的生物学中心。
+- 37 张图像参与过实验探索与参数选择，因此这些结果是课程开发数据上的实验结果，不应表述为独立测试集上的泛化估计。
+- 结果汇总与配对 Bootstrap 见 outputs/实验结果汇总.md 和 outputs/paired_bootstrap.csv。
+
+## 7. 证据完整性
+
+TABLE_INDEX.md 为 PPT 每张实验表建立了明确映射。每个实验结果至少应能找到对应代码入口、配置或方法参数、summary.csv / summary.json、per_image.csv，以及必要的诊断结果。
+
+如果某个 PPT 数字无法在上述结果文件中定位，不应直接引用，应该先补齐实验或修正 PPT。

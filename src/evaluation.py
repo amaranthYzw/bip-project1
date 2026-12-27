@@ -4,7 +4,7 @@ import numpy as np
 from skimage import draw
 
 def gtmap(path, shape):
-    # Same rasterization convention as historical v0. MATLAB poly2mask
+    # Rasterize XML polygons consistently. MATLAB poly2mask
     # may differ at polygon boundaries; first region wins overlaps.
     g = np.zeros(shape, np.int32)
     for i,r in enumerate(ET.parse(path).findall(".//Region"),1):

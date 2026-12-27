@@ -1,0 +1,11 @@
+{
+  "dataset": "37 course images only",
+  "fixed_input": "B final foreground mask generated once per image from FINAL_LOCKED.json",
+  "prediction": "C sees only feature map, B mask and seed config; XML is used only after prediction",
+  "pseudo_ground_truth": "one geometric centroid per visible XML instance; if rounded centroid falls outside a concave region, use nearest interior pixel",
+  "matching": "one-to-one Hungarian matching; a pair is valid if distance <= max(3 px, 0.5 * equivalent_radius)",
+  "instance_hit_rate": "GT instance is hit if at least one predicted seed falls inside its rasterized GT region",
+  "localization_error": "mean Euclidean distance among matched pairs; also normalized by equivalent radius",
+  "threshold_sensitivity": "F1 additionally reported for 0.75 and 1.0 equivalent-radius matching thresholds",
+  "caveat": "The geometric reference centre is a pseudo-centre derived from the polygon, not a human-annotated biological nucleus centre."
+}

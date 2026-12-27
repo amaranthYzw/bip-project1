@@ -1,0 +1,15 @@
+{
+  "images": 37,
+  "mean_dice": 0.7592672969669789,
+  "mean_aji": 0.4942507810801156,
+  "mean_count_error": 86.45945945945945,
+  "mean_precision": 0.7587285516312793,
+  "mean_recall": 0.7767663373753532,
+  "mean_seconds": 0.31065387937918343,
+  "mean_seed_count": 719.4864864864865,
+  "mean_mask_pixels": 254842.83783783784,
+  "mean_initial_instances": 719.4864864864865,
+  "mean_final_instances": 679.3513513513514,
+  "mean_gt_split_instances": 161.27027027027026,
+  "mean_pred_merged_instances": 155.21621621621622
+}

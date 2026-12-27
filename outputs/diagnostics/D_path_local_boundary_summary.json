@@ -1,0 +1,84 @@
+{
+  "accepted_path_components": 1116,
+  "groups": {
+    "1": {
+      "n": 250,
+      "mean_watershed_boundary_f1_tol2": 0.0,
+      "mean_path_boundary_f1_tol2": 0.0,
+      "mean_delta_boundary_f1_tol2": 0.0,
+      "path_improved_components_tol2": 0,
+      "path_declined_components_tol2": 0
+    },
+    "3": {
+      "n": 125,
+      "mean_watershed_boundary_f1_tol2": 0.21757441527422555,
+      "mean_path_boundary_f1_tol2": 0.2346292403154825,
+      "mean_delta_boundary_f1_tol2": 0.017054825041256976,
+      "path_improved_components_tol2": 26,
+      "path_declined_components_tol2": 24
+    },
+    "2": {
+      "n": 678,
+      "mean_watershed_boundary_f1_tol2": 0.30207244373276465,
+      "mean_path_boundary_f1_tol2": 0.31567711984042784,
+      "mean_delta_boundary_f1_tol2": 0.01360467610766321,
+      "path_improved_components_tol2": 134,
+      "path_declined_components_tol2": 103
+    },
+    "0": {
+      "n": 26,
+      "mean_watershed_boundary_f1_tol2": 0.0,
+      "mean_path_boundary_f1_tol2": 0.0,
+      "mean_delta_boundary_f1_tol2": 0.0,
+      "path_improved_components_tol2": 0,
+      "path_declined_components_tol2": 0
+    },
+    "4": {
+      "n": 21,
+      "mean_watershed_boundary_f1_tol2": 0.12433343317754317,
+      "mean_path_boundary_f1_tol2": 0.10729949152095881,
+      "mean_delta_boundary_f1_tol2": -0.01703394165658438,
+      "path_improved_components_tol2": 4,
+      "path_declined_components_tol2": 7
+    },
+    "5": {
+      "n": 9,
+      "mean_watershed_boundary_f1_tol2": 0.1694839496343158,
+      "mean_path_boundary_f1_tol2": 0.18213413063670736,
+      "mean_delta_boundary_f1_tol2": 0.01265018100239155,
+      "path_improved_components_tol2": 2,
+      "path_declined_components_tol2": 4
+    },
+    "9": {
+      "n": 1,
+      "mean_watershed_boundary_f1_tol2": 0.1969904240766074,
+      "mean_path_boundary_f1_tol2": 0.0748663101604278,
+      "mean_delta_boundary_f1_tol2": -0.12212411391617961,
+      "path_improved_components_tol2": 0,
+      "path_declined_components_tol2": 1
+    },
+    "6": {
+      "n": 5,
+      "mean_watershed_boundary_f1_tol2": 0.0,
+      "mean_path_boundary_f1_tol2": 0.07049399198931909,
+      "mean_delta_boundary_f1_tol2": 0.07049399198931909,
+      "path_improved_components_tol2": 1,
+      "path_declined_components_tol2": 0
+    },
+    "10": {
+      "n": 1,
+      "mean_watershed_boundary_f1_tol2": 0.16574585635359118,
+      "mean_path_boundary_f1_tol2": 0.1656050955414013,
+      "mean_delta_boundary_f1_tol2": -0.00014076081218988845,
+      "path_improved_components_tol2": 0,
+      "path_declined_components_tol2": 1
+    }
+  },
+  "overall": {
+    "mean_watershed_boundary_f1_tol2": 0.21191847014691764,
+    "mean_path_boundary_f1_tol2": 0.22208170264745908,
+    "mean_delta_boundary_f1_tol2": 0.010163232500541448,
+    "path_improved_components_tol2": 167,
+    "path_declined_components_tol2": 140
+  }
+}
