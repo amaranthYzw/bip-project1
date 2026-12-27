@@ -124,3 +124,18 @@ Windows PowerShell：
 TABLE_INDEX.md 为 PPT 每张实验表建立了明确映射。每个实验结果至少应能找到对应代码入口、配置或方法参数、summary.csv / summary.json、per_image.csv，以及必要的诊断结果。
 
 如果某个 PPT 数字无法在上述结果文件中定位，不应直接引用，应该先补齐实验或修正 PPT。
+
+## 8. Course submission package
+
+The separate `course_submission/` directory is the minimal, self-contained package for the course's image-only quantitative evaluation. It contains the required two-argument `run_submission.py` entry point, the complete runtime source, the locked A–E configuration, dependencies, and an optional training-set evaluator.
+
+For the exact submission instructions, see [course_submission/README.md](course_submission/README.md).
+
+Run from inside that directory:
+
+```bash
+python -m pip install -r requirements.txt
+python run_submission.py "tissue test" "liuyuanchao+output"
+```
+
+The inference entry point processes TIFF images only. It does not load XML annotations, training labels, or external data.

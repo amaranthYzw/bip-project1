@@ -6,7 +6,11 @@ from skimage import color
 
 def preprocess(image, config):
     """Return a finite H × W float map. Larger values indicate stronger signal."""
-    h = color.rgb2hed(image)[:, :, 0]
+    # RGB images may contain exact-black pixels. rgb2hed uses log(RGB),
+    # so silence its expected log(0) floating-point warnings; keep the
+    # resulting feature map unchanged and validate finiteness below.
+    with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
+        h = color.rgb2hed(image)[:, :, 0]
     if not np.isfinite(h).all():
         raise ValueError("Non-finite HED features")
     # Empty config returns the raw HED feature map.

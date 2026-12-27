@@ -212,8 +212,9 @@ def _label_density(labels, image):
     rgb = np.asarray(image, dtype=np.float64)
     if rgb.ndim != 3 or rgb.shape[2] < 3:
         return None
-    tissue = (rgb[:, :, :3] / 255.0 @
-              np.array([0.298936, 0.587043, 0.114021])) < 0.96
+    with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
+        tissue = (rgb[:, :, :3] / 255.0 @
+                  np.array([0.298936, 0.587043, 0.114021])) < 0.96
     if tissue.sum() < 100:
         return None
     ids = np.unique(labels)
